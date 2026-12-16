@@ -1,6 +1,9 @@
 package com.example.androidiscool.ui.navigation
 
 import android.net.Uri
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.example.androidiscool.ui.library.PlaylistScreen
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -8,6 +11,9 @@ import androidx.navigation.compose.composable
 import com.example.androidiscool.SettingsScreen
 import com.example.androidiscool.domain.model.Track
 import com.example.androidiscool.ui.activity.MainScreen
+import com.example.androidiscool.ui.library.FavoritesScreen
+import com.example.androidiscool.ui.library.NewPlaylistScreen
+import com.example.androidiscool.ui.library.PlaylistsScreen
 import com.example.androidiscool.ui.search.DetailsScreen
 import com.example.androidiscool.ui.search.SearchScreen
 import com.google.gson.Gson
@@ -15,6 +21,10 @@ import com.google.gson.Gson
 enum class Screen(val route: String) {
     MAIN("main"),
     SEARCH("search"),
+    PLAYLISTS("playlists"),
+    NEW_PLAYLIST("new_playlist"),
+    PLAYLIST("playlist/{playlistId}"),
+    FAVORITES("favorites"),
     SETTINGS("settings"),
     DETAILS("details/{trackJson}")
 }
@@ -47,6 +57,8 @@ fun PlaylistHost(
         composable(Screen.MAIN.route) {
             MainScreen(
                 onSearchClick = navigateSearch,
+                onPlaylistsClick = { navController.navigate(Screen.PLAYLISTS.route) },
+                onFavoritesClick = { navController.navigate(Screen.FAVORITES.route) },
                 onSettingsClick = navigateSettings
             )
         }
@@ -84,6 +96,35 @@ fun PlaylistHost(
                     navigateBack = navigateBack
                 )
             }
+        }
+
+        composable(Screen.PLAYLISTS.route) {
+            PlaylistsScreen(
+                navigateBack = navigateBack,
+                navigateToNewPlaylist = { navController.navigate(Screen.NEW_PLAYLIST.route) },
+                navigateToPlaylist = { id -> navController.navigate("playlist/$id") }
+            )
+        }
+
+        composable(
+            route = Screen.PLAYLIST.route,
+            arguments = listOf(navArgument("playlistId") { type = NavType.LongType })
+        ) { entry ->
+            PlaylistScreen(
+                playlistId = requireNotNull(entry.arguments).getLong("playlistId"),
+                navigateBack = navigateBack,
+                onTrackClick = { track ->
+                    navController.navigate("details/${Uri.encode(gson.toJson(track))}")
+                }
+            )
+        }
+
+        composable(Screen.NEW_PLAYLIST.route) {
+            NewPlaylistScreen(navigateBack = navigateBack)
+        }
+
+        composable(Screen.FAVORITES.route) {
+            FavoritesScreen(navigateBack = navigateBack)
         }
 
         // Экран настроек

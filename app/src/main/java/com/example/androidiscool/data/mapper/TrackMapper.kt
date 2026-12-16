@@ -4,19 +4,15 @@ import com.example.androidiscool.data.dto.TrackDto
 import com.example.androidiscool.domain.model.Track
 
 fun TrackDto.toTrack(): Track {
-
-    val totalSeconds = trackTimeMillis / 1000
-
-    val minutes = totalSeconds / 60
-    val seconds = totalSeconds % 60
-
-    val formattedTime =
-        "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"
-
+    val duration = (trackTimeMillis ?: 0L).coerceAtLeast(0L)
+    val seconds = duration / 1000
     return Track(
-        id = id,
-        trackName = trackName,
-        artistName = artistName,
-        trackTime = formattedTime
+        id = requireNotNull(id),
+        trackName = trackName?.trim().takeUnless { it.isNullOrEmpty() } ?: "Без названия",
+        artistName = artistName?.trim().takeUnless { it.isNullOrEmpty() } ?: "Неизвестный исполнитель",
+        trackTime = "${(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}",
+        artworkUrl100 = artworkUrl100?.trim()?.replaceFirst("http://", "https://")
+            ?.takeIf { it.startsWith("https://") },
+        durationMillis = duration
     )
 }

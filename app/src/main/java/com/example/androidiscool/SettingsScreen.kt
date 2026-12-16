@@ -11,10 +11,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.text.font.FontWeight
+import com.example.androidiscool.ui.theme.PlaylistGray
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.SupportAgent
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -49,29 +55,31 @@ fun SettingsScreen(onBackClick: () -> Unit) {
     val agreementUrl = stringResource(R.string.agreement_url)
     val unavailableMessage = stringResource(R.string.no_app_available)
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().height(56.dp).padding(start = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBackClick) {
                 Icon(
-                    imageVector = Icons.Default.ArrowBack,
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = stringResource(R.string.back)
                 )
             }
-            Text(text = stringResource(R.string.settings_title), fontSize = 22.sp)
+            Text(text = stringResource(R.string.settings_title), fontSize = 22.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 12.dp))
         }
 
+        Spacer(Modifier.height(24.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 18.dp),
+                .height(61.dp).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(text = stringResource(R.string.dark_theme), fontSize = 20.sp)
+            Text(text = stringResource(R.string.dark_theme), fontSize = 16.sp)
             Switch(
+                modifier = Modifier.scale(0.7f),
                 checked = darkThemeEnabled,
                 onCheckedChange = { darkThemeEnabled = it },
                 colors = SwitchDefaults.colors(
@@ -106,7 +114,7 @@ fun SettingsScreen(onBackClick: () -> Unit) {
 
         SettingsItem(
             text = stringResource(R.string.write_to_support),
-            icon = Icons.Default.Email,
+            icon = Icons.Default.SupportAgent,
             onClick = {
                 val intent = Intent(Intent.ACTION_SENDTO).apply {
                     data = "mailto:".toUri()
@@ -120,7 +128,7 @@ fun SettingsScreen(onBackClick: () -> Unit) {
 
         SettingsItem(
             text = stringResource(R.string.user_agreement),
-            icon = Icons.Default.ArrowForward,
+            icon = Icons.Default.ChevronRight,
             onClick = {
                 val intent = Intent(Intent.ACTION_VIEW, agreementUrl.toUri())
                 context.startSafely(intent, unavailableMessage)
@@ -151,11 +159,11 @@ private fun SettingsItem(text: String, icon: ImageVector, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 18.dp),
+            .height(61.dp).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(text = text, fontSize = 20.sp)
-        Icon(imageVector = icon, contentDescription = null)
+        Text(text = text, fontSize = 16.sp)
+        Icon(imageVector = icon, contentDescription = null, tint = PlaylistGray)
     }
 }
