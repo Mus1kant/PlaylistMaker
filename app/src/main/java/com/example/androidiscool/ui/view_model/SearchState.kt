@@ -4,6 +4,7 @@ import com.example.androidiscool.domain.model.Track
 
 enum class SearchError {
     NETWORK,
+    SERVER,
     UNKNOWN
 }
 

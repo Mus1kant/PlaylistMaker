@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
@@ -26,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -34,17 +37,19 @@ import com.example.androidiscool.R
 @Composable
 fun MainScreen(
     onSearchClick: () -> Unit,
+    onPlaylistsClick: () -> Unit,
+    onFavoritesClick: () -> Unit,
     onSettingsClick: () -> Unit
 ) {
     Column(
-        modifier = Modifier.fillMaxSize().background(Color(0xFF3772E7))
+        modifier = Modifier.fillMaxSize().background(Color(0xFF3772E7)).statusBarsPadding()
     ) {
         Text(
             text = stringResource(R.string.playlist_maker),
             color = Color.White,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(start = 16.dp, top = 60.dp, bottom = 24.dp)
+            modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 30.dp)
         )
 
         Column(
@@ -52,14 +57,14 @@ fun MainScreen(
                 .fillMaxSize()
                 .background(
                     color = Color.White,
-                    shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+                    shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
                 )
-                .padding(top = 12.dp)
+                .padding(top = 8.dp)
         ) {
-            MenuItem(stringResource(R.string.search_title), Icons.Default.Search, onSearchClick)
-            MenuItem(stringResource(R.string.playlists), Icons.Default.LibraryMusic, onClick = {})
-            MenuItem(stringResource(R.string.favorites), Icons.Default.FavoriteBorder, onClick = {})
-            MenuItem(stringResource(R.string.settings_title), Icons.Default.Settings, onSettingsClick)
+            MenuItem(stringResource(R.string.search_title), Icons.Default.Search, onSearchClick, R.drawable.design_menu_search)
+            MenuItem(stringResource(R.string.playlists), Icons.Default.LibraryMusic, onPlaylistsClick, R.drawable.design_menu_library)
+            MenuItem(stringResource(R.string.favorites), Icons.Default.FavoriteBorder, onFavoritesClick)
+            MenuItem(stringResource(R.string.settings_title), Icons.Default.Settings, onSettingsClick, R.drawable.design_menu_settings)
         }
     }
 }
@@ -68,19 +73,22 @@ fun MainScreen(
 private fun MenuItem(
     text: String,
     icon: ImageVector,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    drawable: Int? = null
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 24.dp, vertical = 18.dp),
+            .height(66.dp)
+            .padding(horizontal = 28.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(modifier = Modifier.size(28.dp), contentAlignment = Alignment.Center) {
-            Icon(imageVector = icon, contentDescription = null)
+        Box(modifier = Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+            if (drawable == null) Icon(imageVector = icon, contentDescription = null)
+            else Icon(painterResource(drawable), contentDescription = null)
         }
-        Spacer(modifier = Modifier.size(12.dp))
+        Spacer(modifier = Modifier.size(8.dp))
         Text(
             text = text,
             fontSize = 22.sp,
