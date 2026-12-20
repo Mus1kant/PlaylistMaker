@@ -36,6 +36,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -58,8 +59,12 @@ import androidx.compose.ui.unit.dp
 import com.example.androidiscool.R
 import com.example.androidiscool.domain.model.Playlist
 import com.example.androidiscool.ui.view_model.PlaylistsViewModel
+import com.example.androidiscool.ui.view_model.FavoritesViewModel
+import com.example.androidiscool.domain.model.Track
+import com.example.androidiscool.ui.search.TrackListItem
 import com.example.androidiscool.ui.theme.PlaylistGray
 import com.example.androidiscool.ui.theme.PlaylistInk
+import com.example.androidiscool.ui.theme.LocalDarkTheme
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -73,7 +78,7 @@ fun PlaylistsScreen(navigateBack: () -> Unit, navigateToNewPlaylist: () -> Unit,
             FloatingActionButton(
                 onClick = navigateToNewPlaylist,
                 shape = CircleShape,
-                containerColor = PlaylistInk.copy(alpha = 0.25f),
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = Color.White,
                 elevation = FloatingActionButtonDefaults.elevation(0.dp),
                 modifier = Modifier.padding(bottom = 16.dp).size(51.dp)
@@ -144,12 +149,18 @@ fun NewPlaylistScreen(navigateBack: () -> Unit) {
 }
 
 @Composable
-fun FavoritesScreen(navigateBack: () -> Unit) {
+fun FavoritesScreen(navigateBack: () -> Unit, onTrackClick: (Track) -> Unit) {
+    val viewModel: FavoritesViewModel = koinViewModel()
+    val tracks by viewModel.tracks.collectAsState(initial = emptyList())
     BackHandler(onBack = navigateBack)
     Scaffold(
         topBar = { LibraryTopBar(R.string.favorites, navigateBack) }
     ) { padding ->
-        BoxWithConstraints(
+        if (tracks.isNotEmpty()) {
+            LazyColumn(Modifier.fillMaxSize().padding(padding)) {
+                items(tracks, key = { it.id }) { track -> TrackListItem(track) { onTrackClick(track) } }
+            }
+        } else BoxWithConstraints(
             modifier = Modifier.fillMaxSize().padding(padding)
         ) {
             Column(
@@ -158,7 +169,7 @@ fun FavoritesScreen(navigateBack: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Image(
-                    painter = painterResource(R.drawable.favorites_empty),
+                    painter = painterResource(if (LocalDarkTheme.current) R.drawable.favorites_empty_dark else R.drawable.favorites_empty),
                     contentDescription = null,
                     modifier = Modifier.size(120.dp)
                 )

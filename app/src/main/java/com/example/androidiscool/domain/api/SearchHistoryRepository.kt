@@ -1,9 +1,9 @@
 package com.example.androidiscool.domain.api
 
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.Flow
 
 interface SearchHistoryRepository {
-    val history: StateFlow<List<String>>
+    val history: Flow<List<String>>
 
     fun addToHistory(query: String)
 }

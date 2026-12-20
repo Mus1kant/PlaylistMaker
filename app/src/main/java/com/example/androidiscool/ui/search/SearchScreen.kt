@@ -36,6 +36,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -66,6 +68,7 @@ import androidx.compose.material3.Button
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import com.example.androidiscool.ui.theme.PlaylistGray
 import com.example.androidiscool.ui.theme.SearchBackground
+import com.example.androidiscool.ui.theme.LocalDarkTheme
 import com.example.androidiscool.ui.view_model.SearchError
 import com.example.androidiscool.ui.view_model.SearchState
 import com.example.androidiscool.ui.view_model.SearchViewModel
@@ -78,7 +81,7 @@ fun SearchScreen(
 ) {
     val searchViewModel: SearchViewModel = koinViewModel()
     val screenState by searchViewModel.searchScreenState.collectAsState()
-    val history by searchViewModel.history.collectAsState()
+    val history by searchViewModel.history.collectAsState(initial = emptyList())
     var text by rememberSaveable { mutableStateOf("") }
     var isSearchFocused by remember { mutableStateOf(false) }
     val searchFocusRequester = remember { FocusRequester() }
@@ -126,7 +129,7 @@ fun SearchScreen(
 
         Column(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)
-                .clip(RoundedCornerShape(8.dp)).background(SearchBackground)
+                .clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
         ) {
         BasicTextField(
             value = text,
@@ -136,9 +139,10 @@ fun SearchScreen(
                 .height(36.dp)
                 .focusRequester(searchFocusRequester)
                 .onFocusChanged { isSearchFocused = it.isFocused }
-                .background(Color(0xFFE6E8EB), RoundedCornerShape(8.dp)),
+                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)),
             singleLine = true,
-            textStyle = TextStyle(fontSize = 16.sp, color = Color.Black),
+            textStyle = TextStyle(fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant),
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { submitSearch() }),
             decorationBox = { innerTextField ->
@@ -228,7 +232,7 @@ private fun SearchResults(
 
         SearchState.Empty -> InformerState(
             titleText = stringResource(R.string.search_nothing_found),
-            imageRes = R.drawable.ic_nothing_found,
+            imageRes = if (LocalDarkTheme.current) R.drawable.favorites_empty_dark else R.drawable.ic_nothing_found,
             modifier = modifier
         )
 
