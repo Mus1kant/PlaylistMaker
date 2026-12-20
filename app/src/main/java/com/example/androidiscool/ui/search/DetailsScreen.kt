@@ -42,6 +42,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -88,13 +89,13 @@ fun DetailsScreen(track: Track, navigateBack: () -> Unit) {
             ) {
                 IconButton(
                     onClick = { showPlaylists = true },
-                    modifier = Modifier.size(51.dp).background(PlaylistInk.copy(alpha = 0.25f), CircleShape)
+                    modifier = Modifier.size(51.dp).background(MaterialTheme.colorScheme.secondaryContainer, CircleShape)
                 ) {
                     Icon(painterResource(R.drawable.design_add_playlist), contentDescription = stringResource(R.string.add_to_playlist), tint = Color.White, modifier = Modifier.size(51.dp))
                 }
                 IconButton(
                     onClick = viewModel::toggleFavorite,
-                    modifier = Modifier.size(51.dp).background(PlaylistInk.copy(alpha = 0.25f), CircleShape)
+                    modifier = Modifier.size(51.dp).background(MaterialTheme.colorScheme.secondaryContainer, CircleShape)
                 ) {
                     if (currentTrack.favorite) Icon(Icons.Default.Favorite, contentDescription = stringResource(R.string.remove_from_favorites), tint = PlaylistBlue, modifier = Modifier.size(25.dp))
                     else Icon(painterResource(R.drawable.design_favorite), contentDescription = stringResource(R.string.add_to_favorites), tint = Color.White, modifier = Modifier.size(51.dp))
@@ -112,7 +113,7 @@ fun DetailsScreen(track: Track, navigateBack: () -> Unit) {
         ModalBottomSheet(
             onDismissRequest = { showPlaylists = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = Color.White,
+            containerColor = MaterialTheme.colorScheme.surface,
             shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
         ) {
             Text(

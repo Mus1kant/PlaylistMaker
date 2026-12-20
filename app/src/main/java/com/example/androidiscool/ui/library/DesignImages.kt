@@ -11,8 +11,4 @@ internal fun trackCover(track: Track): Int? = when (track.id) {
     else -> null
 }
 
-internal fun playlistCover(playlist: Playlist): Int = when (playlist.id) {
-    1L -> R.drawable.playlist_best
-    2L -> R.drawable.playlist_summer
-    else -> R.drawable.playlist_placeholder
-}
+internal fun playlistCover(@Suppress("UNUSED_PARAMETER") playlist: Playlist): Int = R.drawable.playlist_placeholder

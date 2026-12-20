@@ -6,6 +6,8 @@ import com.example.androidiscool.domain.api.TrackSearchInteractor
 import com.example.androidiscool.domain.impl.TrackSearchInteractorImpl
 import com.example.androidiscool.domain.model.Track
 import com.example.androidiscool.ui.view_model.PlaylistViewModel
+import com.example.androidiscool.ui.view_model.FavoritesViewModel
+import com.example.androidiscool.ui.view_model.SettingsViewModel
 import com.example.androidiscool.ui.view_model.PlaylistsViewModel
 import com.example.androidiscool.ui.view_model.SearchViewModel
 import com.example.androidiscool.ui.view_model.TrackDetailsViewModel
@@ -36,6 +38,8 @@ class MyApplication : Application() {
             }
 
             viewModel { PlaylistsViewModel(get()) }
+            viewModel { FavoritesViewModel(get()) }
+            viewModel { SettingsViewModel(get()) }
             viewModel { (playlistId: Long) -> PlaylistViewModel(get(), playlistId) }
 
             viewModel { (track: Track) -> TrackDetailsViewModel(track, get(), get()) }

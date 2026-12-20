@@ -55,13 +55,11 @@ fun PlaylistScreen(playlistId: Long, navigateBack: () -> Unit, onTrackClick: (Tr
                 else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
                     item {
                         Box(modifier = Modifier.fillMaxWidth().aspectRatio(1f).padding(horizontal = 24.dp)) {
-                            val placeholder = playlist.id != 1L && playlist.id != 2L
                             Image(
                                 painterResource(playlistCover(playlist)),
                                 contentDescription = null,
-                                contentScale = if (placeholder) ContentScale.Fit else ContentScale.Crop,
-                                modifier = if (placeholder) Modifier.size(100.dp).align(Alignment.Center).offset(y = 58.dp)
-                                else Modifier.padding(top = 56.dp).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(8.dp))
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.size(100.dp).align(Alignment.Center).offset(y = 58.dp)
                             )
                         }
                         Column(modifier = Modifier.padding(horizontal = 16.dp).padding(top = 24.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

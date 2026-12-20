@@ -4,6 +4,7 @@ import com.example.androidiscool.domain.model.Track
 import kotlinx.coroutines.flow.Flow
 
 interface TracksRepository {
+    val favorites: Flow<List<Track>>
 
     fun searchTracks(expression: String): List<Track>
 

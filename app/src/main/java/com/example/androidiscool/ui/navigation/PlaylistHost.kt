@@ -31,7 +31,9 @@ enum class Screen(val route: String) {
 
 @Composable
 fun PlaylistHost(
-    navController: NavHostController
+    navController: NavHostController,
+    darkTheme: Boolean = false,
+    onThemeChange: (Boolean) -> Unit = {}
 ) {
 
     val gson = Gson()
@@ -124,13 +126,17 @@ fun PlaylistHost(
         }
 
         composable(Screen.FAVORITES.route) {
-            FavoritesScreen(navigateBack = navigateBack)
+            FavoritesScreen(navigateBack = navigateBack, onTrackClick = { track ->
+                navController.navigate("details/${Uri.encode(gson.toJson(track))}")
+            })
         }
 
         // Экран настроек
         composable(Screen.SETTINGS.route) {
             SettingsScreen(
-                onBackClick = navigateBack
+                onBackClick = navigateBack,
+                darkThemeEnabled = darkTheme,
+                onThemeChange = onThemeChange
             )
         }
     }

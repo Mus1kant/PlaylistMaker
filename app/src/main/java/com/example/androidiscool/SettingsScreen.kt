@@ -27,10 +27,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -43,9 +39,8 @@ import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 
 @Composable
-fun SettingsScreen(onBackClick: () -> Unit) {
+fun SettingsScreen(onBackClick: () -> Unit, darkThemeEnabled: Boolean, onThemeChange: (Boolean) -> Unit) {
     val context = LocalContext.current
-    var darkThemeEnabled by remember { mutableStateOf(false) }
 
     val shareText = stringResource(R.string.share_text)
     val chooserTitle = stringResource(R.string.share_chooser_title)
@@ -81,7 +76,7 @@ fun SettingsScreen(onBackClick: () -> Unit) {
             Switch(
                 modifier = Modifier.scale(0.7f),
                 checked = darkThemeEnabled,
-                onCheckedChange = { darkThemeEnabled = it },
+                onCheckedChange = onThemeChange,
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = Color(0xFF3772E7),
                     checkedTrackColor = Color(0xFF9FBBF3),
