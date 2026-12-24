@@ -59,4 +59,14 @@
     <string name="playlist_no_tracks">В плейлисте пока нет треков</string>
     <string name="playlist_summary">%1$d мин · %2$s</string>
     <string name="search_server_error">Ошибка сервера</string>
+    <string name="playlist_cover">Обложка плейлиста</string>
+    <string name="select_image">Выбрать изображение</string>
+    <string name="permission_required">Для выбора обложки разрешите доступ к файлам</string>
+    <string name="cover_save_error">Не удалось сохранить обложку или плейлист. Попробуйте ещё раз.</string>
+    <string name="image_picker_unavailable">На устройстве нет приложения для выбора изображения</string>
+    <string name="delete_playlist">Удалить плейлист</string>
+    <string name="delete_playlist_confirmation">Удалить плейлист «%1$s»? Треки в избранном и других плейлистах сохранятся.</string>
+    <string name="delete_playlist_error">Не удалось удалить плейлист. Попробуйте ещё раз.</string>
+    <string name="delete_action">Удалить</string>
+    <string name="cancel_action">Отмена</string>
 </resources>

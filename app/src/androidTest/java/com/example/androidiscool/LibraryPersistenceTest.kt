@@ -85,6 +85,51 @@ class LibraryPersistenceTest {
         assertNull(db.tracksDao().getTrack(track.id))
     }
 
+    @Test fun removingFavoriteIsIdempotentAndPreservesPlaylistAndTrack() = runBlocking {
+        val playlists = PlaylistsRepositoryImpl(db)
+        playlists.addNewPlaylist("Keep tracks", "")
+        val id = playlists.playlists.first().single().id
+        val tracks = repository()
+        tracks.toggleFavorite(track)
+        tracks.addTrackToPlaylist(track, id)
+        tracks.removeFromFavorites(track)
+        tracks.removeFromFavorites(track)
+        assertTrue(tracks.favorites.first().isEmpty())
+        assertFalse(tracks.observeTrack(track).first().favorite)
+        assertEquals(track.id, playlists.getPlaylist(id).first()!!.tracks.single().id)
+        db.close()
+        db = openDatabase()
+        assertTrue(repository().favorites.first().isEmpty())
+        assertNotNull(db.tracksDao().getTrack(track.id))
+    }
+
+    @Test fun deletingPlaylistRemovesLinksButPreservesSharedTracksAndFavorites() = runBlocking {
+        val playlists = PlaylistsRepositoryImpl(db)
+        playlists.addNewPlaylist("Delete", "")
+        playlists.addNewPlaylist("Keep", "")
+        val ids = playlists.playlists.first().map { it.id }
+        val tracks = repository()
+        tracks.toggleFavorite(track)
+        ids.forEach { tracks.addTrackToPlaylist(track, it) }
+        playlists.deletePlaylist(ids[0])
+        playlists.deletePlaylist(ids[0]) // Repeating deletion is harmless.
+        assertNull(playlists.getPlaylist(ids[0]).first())
+        assertTrue(db.playlistTrackDao().getTracks(ids[0]).first().isEmpty())
+        assertEquals(track.id, playlists.getPlaylist(ids[1]).first()!!.tracks.single().id)
+        assertEquals(track.id, tracks.favorites.first().single().id)
+        db.close()
+        db = openDatabase()
+        assertEquals(listOf(ids[1]), PlaylistsRepositoryImpl(db).playlists.first().map { it.id })
+        assertNotNull(db.tracksDao().getTrack(track.id))
+    }
+
+    @Test fun deletingEmptyPlaylistRemovesItFromDatabase() = runBlocking {
+        val playlists = PlaylistsRepositoryImpl(db)
+        playlists.addNewPlaylist("Empty", "")
+        playlists.deletePlaylist(playlists.playlists.first().single().id)
+        assertTrue(playlists.playlists.first().isEmpty())
+    }
+
     @Test(expected = SearchServerException::class)
     fun serverFailureDoesNotBecomeEmptyResults() {
         repository(BaseResponse().apply { resultCode = 503 }).searchTracks("Beatles")

@@ -1,7 +1,6 @@
 package com.example.androidiscool.ui.library
 
 import com.example.androidiscool.R
-import com.example.androidiscool.domain.model.Playlist
 import com.example.androidiscool.domain.model.Track
 
 internal fun trackCover(track: Track): Int? = when (track.id) {
@@ -10,5 +9,3 @@ internal fun trackCover(track: Track): Int? = when (track.id) {
     in 4L..8L -> R.drawable.album_beatles
     else -> null
 }
-
-internal fun playlistCover(@Suppress("UNUSED_PARAMETER") playlist: Playlist): Int = R.drawable.playlist_placeholder

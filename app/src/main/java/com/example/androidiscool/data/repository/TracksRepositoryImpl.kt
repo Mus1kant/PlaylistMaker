@@ -53,6 +53,10 @@ class TracksRepositoryImpl(
         }
     }
 
+    override suspend fun removeFromFavorites(track: Track) {
+        database.tracksDao().removeFromFavorites(track.id)
+    }
+
     override suspend fun addTrackToPlaylist(track: Track, playlistId: Long) {
         database.withTransaction {
             if (!database.playlistDao().exists(playlistId)) return@withTransaction

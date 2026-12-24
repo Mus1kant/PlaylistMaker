@@ -15,6 +15,7 @@ interface TracksRepository {
     fun observeTrack(track: Track): Flow<Track>
 
     suspend fun toggleFavorite(track: Track)
+    suspend fun removeFromFavorites(track: Track)
 
     suspend fun addTrackToPlaylist(track: Track, playlistId: Long)
 }

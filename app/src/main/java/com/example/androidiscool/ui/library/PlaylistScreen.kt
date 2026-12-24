@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,6 +26,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +50,15 @@ import org.koin.core.parameter.parametersOf
 fun PlaylistScreen(playlistId: Long, navigateBack: () -> Unit, onTrackClick: (Track) -> Unit) {
     val viewModel: PlaylistViewModel = koinViewModel(parameters = { parametersOf(playlistId) })
     val state by viewModel.playlist.collectAsState()
+    var confirmDeletion by rememberSaveable { mutableStateOf(false) }
+    val currentPlaylist = state.playlist
+    if (confirmDeletion && currentPlaylist != null) {
+        DeletePlaylistDialog(playlistId, currentPlaylist.name,
+            onDismiss = { confirmDeletion = false }, onDeleted = {
+                confirmDeletion = false
+                navigateBack()
+            })
+    }
     Scaffold { padding ->
         Box(modifier = Modifier.fillMaxSize().padding(padding)) {
             val playlist = state.playlist
@@ -55,12 +68,9 @@ fun PlaylistScreen(playlistId: Long, navigateBack: () -> Unit, onTrackClick: (Tr
                 else -> LazyColumn(modifier = Modifier.fillMaxSize()) {
                     item {
                         Box(modifier = Modifier.fillMaxWidth().aspectRatio(1f).padding(horizontal = 24.dp)) {
-                            Image(
-                                painterResource(playlistCover(playlist)),
-                                contentDescription = null,
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier.size(100.dp).align(Alignment.Center).offset(y = 58.dp)
-                            )
+                            PlaylistArtwork(playlist.coverImageUri,
+                                if (playlist.coverImageUri == null) Modifier.size(100.dp).align(Alignment.Center).offset(y = 58.dp)
+                                else Modifier.fillMaxWidth().aspectRatio(1f).offset(y = 56.dp).clip(RoundedCornerShape(8.dp)))
                         }
                         Column(modifier = Modifier.padding(horizontal = 16.dp).padding(top = 24.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(playlist.name, fontSize = 24.sp, fontWeight = FontWeight.Bold)
@@ -81,6 +91,12 @@ fun PlaylistScreen(playlistId: Long, navigateBack: () -> Unit, onTrackClick: (Tr
             }
             IconButton(onClick = navigateBack, modifier = Modifier.padding(start = 4.dp, top = 4.dp)) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back))
+            }
+            if (currentPlaylist != null) {
+                IconButton(onClick = { confirmDeletion = true },
+                    modifier = Modifier.align(Alignment.TopEnd).padding(end = 4.dp, top = 4.dp)) {
+                    Icon(Icons.Default.Delete, stringResource(R.string.delete_playlist))
+                }
             }
         }
     }

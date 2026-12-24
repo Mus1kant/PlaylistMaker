@@ -17,6 +17,8 @@ interface TracksDao {
     fun getTrackByNameAndArtist(name: String, artist: String): Flow<TrackEntity?>
     @Query("SELECT * FROM tracks WHERE favorite = 1 ORDER BY id DESC")
     fun getFavorites(): Flow<List<TrackEntity>>
+    @Query("UPDATE tracks SET favorite = 0 WHERE id = :id")
+    suspend fun removeFromFavorites(id: Long)
     @Query("SELECT * FROM tracks ORDER BY id")
     suspend fun getTracks(): List<TrackEntity>
 }

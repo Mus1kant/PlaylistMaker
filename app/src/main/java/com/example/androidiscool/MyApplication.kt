@@ -9,6 +9,8 @@ import com.example.androidiscool.ui.view_model.PlaylistViewModel
 import com.example.androidiscool.ui.view_model.FavoritesViewModel
 import com.example.androidiscool.ui.view_model.SettingsViewModel
 import com.example.androidiscool.ui.view_model.PlaylistsViewModel
+import com.example.androidiscool.ui.view_model.NewPlaylistViewModel
+import com.example.androidiscool.ui.view_model.DeletePlaylistViewModel
 import com.example.androidiscool.ui.view_model.SearchViewModel
 import com.example.androidiscool.ui.view_model.TrackDetailsViewModel
 import com.example.androidiscool.ui.view_model.TrackViewModel
@@ -38,6 +40,8 @@ class MyApplication : Application() {
             }
 
             viewModel { PlaylistsViewModel(get()) }
+            viewModel { NewPlaylistViewModel(get(), get(), get()) }
+            viewModel { DeletePlaylistViewModel(get()) }
             viewModel { FavoritesViewModel(get()) }
             viewModel { SettingsViewModel(get()) }
             viewModel { (playlistId: Long) -> PlaylistViewModel(get(), playlistId) }

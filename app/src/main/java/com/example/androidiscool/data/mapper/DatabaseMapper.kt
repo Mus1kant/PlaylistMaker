@@ -8,5 +8,6 @@ fun Track.toEntity() = TrackEntity(id, trackName, artistName, trackTime, favorit
 fun TrackEntity.toTrack() = Track(id, trackName, artistName, trackTime, favorite, artworkUrl100 = artworkUrl100, durationMillis = durationMillis)
 fun PlaylistWithTracks.toPlaylist() = Playlist(
     playlist.id, playlist.name, playlist.description,
-    tracks.sortedBy { it.id }.map { it.toTrack().copy(playlistId = playlist.id) }
+    tracks.sortedBy { it.id }.map { it.toTrack().copy(playlistId = playlist.id) },
+    coverImageUri = playlist.coverImageUri
 )

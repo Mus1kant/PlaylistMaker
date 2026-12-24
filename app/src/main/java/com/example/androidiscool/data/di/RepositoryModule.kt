@@ -6,6 +6,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.example.androidiscool.data.database.AppDatabase
 import com.example.androidiscool.data.preferences.SearchHistoryPreferences
 import com.example.androidiscool.data.preferences.ThemePreferences
+import com.example.androidiscool.data.storage.PlaylistCoverStorage
 import com.example.androidiscool.domain.api.ThemeRepository
 import com.example.androidiscool.data.NetworkClient
 import com.example.androidiscool.data.network.ItunesNetworkClient
@@ -42,8 +43,10 @@ val repositoryModule = module {
     }
     single<NetworkClient> { ItunesNetworkClient(get()) }
     single {
-        Room.databaseBuilder(get<Context>(), AppDatabase::class.java, "playlist_maker.db").build()
+        Room.databaseBuilder(get<Context>(), AppDatabase::class.java, "playlist_maker.db")
+            .addMigrations(AppDatabase.MIGRATION_1_2).build()
     }
+    single { PlaylistCoverStorage(get()) }
     single { SearchHistoryPreferences(get<Context>().searchHistoryDataStore) }
     single<ThemeRepository> { ThemePreferences(get<Context>().settingsDataStore) }
     single<TracksRepository> { TracksRepositoryImpl(get(), get()) }
