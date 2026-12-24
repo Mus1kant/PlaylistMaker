@@ -88,7 +88,8 @@
 - [x] В текущем составе репозитория не отслеживаются `.idea`, сборки и локальные файлы; прежняя история не переписывается.
 - [ ] GitHub-репозиторий Private. Блокер: API GitHub отказал в изменении видимости с HTTP 422: "Visibility can't be private. We are unable to provide this feature for one of the collaborators or invitees in this repository."
 - [x] Последние коммиты отправлены в `Mus1kant/PlaylistMaker`, ветка `feature/sprint-11`. По запросу владельца использован старый репозиторий; ограничение Private остаётся нерешённым.
-- [ ] Ревьюеру `interactivetextbook` предоставлен прямой доступ. На момент проверки в прямых collaborators есть только владелец. GitHub отклонил роль read (HTTP 422). Выдача роли push, позволяющей изменять код, требует отдельного согласия владельца.
+- [x] Ревьюеру `interactivetextbook` отправлено приглашение collaborator с ролью write по разрешению владельца.
+- [ ] Ревьюер принял приглашение. На момент проверки GitHub показывает приглашение как ожидающее принятия.
 - [x] Создан открытый PR `feature/sprint-11` → `review`: https://github.com/Mus1kant/PlaylistMaker/pull/10 . До окончания проверки не мержить.
 - [ ] Ссылка на PR вставлена в форму Практикума и работа отправлена владельцем.
 
