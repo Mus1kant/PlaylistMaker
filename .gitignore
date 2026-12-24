@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+.idea/markdown.xml
+/docs/sprint-10.md
+/.kotlin/
