@@ -1,4 +1,5 @@
 *.iml
+/.idea/
 .gradle
 /local.properties
 /.idea/caches
@@ -13,3 +14,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+.idea/markdown.xml
+/docs/sprint-10.md
+/.kotlin/
